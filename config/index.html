@@ -1097,6 +1097,9 @@
 <span class="n">config</span><span class="p">.</span><span class="na">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"New value"</span>
 <span class="n">config</span><span class="p">.</span><span class="na">save</span><span class="p">()</span><span class="w">  </span><span class="c1">// Write back to disk</span>
 </code></pre></div>
+<p><code>saveDefaults()</code> writes the file only if there is something to write: the file or a setting is missing, a path without
+comments gets its comments, or values were changed in code since the last load. A file that already has every setting
+and comment is left untouched, not even reformatted, so a read-only config file works as long as nothing is missing.</p>
 <h2 id="supported-types">Supported Types</h2>
 <h3 id="primitives">Primitives</h3>
 <ul>
@@ -1118,8 +1121,8 @@ is kept. A key that is present without a value (<code>items:</code>) reads as an
 default. Warnings go to the logger passed to <code>wrapConfig</code>/<code>wrapPluginConfig</code> (default <code>io.github.kraftlin.config</code>; pass
 <code>logger</code> to use your plugin's).</p>
 <p>Loading is different: creating the config, <code>reloadConfig()</code>, <code>saveDefaults()</code> and <code>save()</code> throw <code>ConfigException</code> if
-the file is not valid YAML or UTF-8, contains an alias that includes itself, or cannot be read or written. After a
-failed reload the previous values stay active.</p>
+the file is not valid YAML or UTF-8, contains an alias that includes itself, or cannot be read or written (for
+<code>saveDefaults()</code>, only if it has something to write). After a failed reload the previous values stay active.</p>
 <p>Values read as strings are returned exactly as typed: <code>version: 1.10</code> reads as <code>"1.10"</code> and <code>code: 007</code> as <code>"007"</code>.</p>
 <h3 id="custom-types">Custom Types</h3>
 <p>Use <code>serialize</code> and <code>deserialize</code> functions for custom types:</p>
